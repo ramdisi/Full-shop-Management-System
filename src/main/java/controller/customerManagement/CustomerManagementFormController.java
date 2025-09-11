@@ -12,6 +12,7 @@ import model.Customer;
 
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.Date;
 import java.util.ResourceBundle;
 
 
@@ -77,7 +78,19 @@ public class CustomerManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_addDetails(ActionEvent event) {
-
+        customerManagementController.addCustomer(new Customer(
+                null,
+                cmb_title.getValue(),
+                txt_name.getText(),
+                txt_address.getText(),
+                txt_city.getText(),
+                txt_province.getText(),
+                txt_postalCode.getText(),
+                Double.parseDouble(txt_salary.getText()),
+                date_dob.getValue()
+        ));
+        loadTable();
+        clearInsertedData();
     }
 
     @FXML
@@ -104,7 +117,19 @@ public class CustomerManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_updateDetails(ActionEvent event) {
-
+        customerManagementController.updateSelectedCustomer(new Customer(
+                selectedCustomer.getID(),
+                cmb_title.getValue(),
+                txt_name.getText(),
+                txt_address.getText(),
+                txt_city.getText(),
+                txt_province.getText(),
+                txt_postalCode.getText(),
+                Double.parseDouble(txt_salary.getText()),
+                date_dob.getValue()
+        ));
+        loadTable();
+        clearInsertedData();
     }
 
     @FXML
@@ -116,7 +141,7 @@ public class CustomerManagementFormController implements Initializable {
         txt_province.setText(selectedCustomer.getProvince());
         txt_salary.setText(selectedCustomer.getSalary().toString());
         txt_postalCode.setText(selectedCustomer.getPostalCode());
-        date_dob.setValue(LocalDate.parse(selectedCustomer.getDOB().toString()));
+        date_dob.setValue(selectedCustomer.getDOB());
         cmb_title.setValue(selectedCustomer.getTitle());
     }
 
