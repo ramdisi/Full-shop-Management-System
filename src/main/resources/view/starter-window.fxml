@@ -5,7 +5,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.mainWindowController.MainWindowController">
    <children>
       <AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: pink;">
@@ -15,22 +14,22 @@
                   <Font name="System Bold" size="20.0" />
                </font>
             </Label>
-            <Button layoutX="38.0" layoutY="67.0" mnemonicParsing="false" onAction="#btn_onAction_customerManagement" prefHeight="45.0" prefWidth="512.0" style="-fx-background-color: brown; -fx-background-radius: 10px;" text="Customer Management">
+            <Button layoutX="38.0" layoutY="67.0" mnemonicParsing="false" onAction="#btn_onAction_customerManagement" prefHeight="45.0" prefWidth="512.0" style="-fx-background-color: lightgreen; -fx-background-radius: 10px;" text="Customer Management">
                <font>
                   <Font size="19.0" />
                </font>
             </Button>
-            <Button layoutX="38.0" layoutY="139.0" mnemonicParsing="false" onAction="#btn_onAction_itemManagement" prefHeight="45.0" prefWidth="512.0" style="-fx-background-color: brown; -fx-background-radius: 10px;" text="Item Management">
+            <Button layoutX="38.0" layoutY="139.0" mnemonicParsing="false" onAction="#btn_onAction_itemManagement" prefHeight="45.0" prefWidth="512.0" style="-fx-background-color: lightgreen; -fx-background-radius: 10px;" text="Item Management">
                <font>
                   <Font size="19.0" />
                </font>
             </Button>
-            <Button layoutX="38.0" layoutY="223.0" mnemonicParsing="false" onAction="#btn_onAction_orderManagement" prefHeight="45.0" prefWidth="512.0" style="-fx-background-color: brown; -fx-background-radius: 10px;" text="Order Management">
+            <Button layoutX="38.0" layoutY="223.0" mnemonicParsing="false" onAction="#btn_onAction_orderManagement" prefHeight="45.0" prefWidth="512.0" style="-fx-background-color: lightgreen; -fx-background-radius: 10px;" text="Order Management">
                <font>
                   <Font size="19.0" />
                </font>
             </Button>
-            <Button layoutX="38.0" layoutY="307.0" mnemonicParsing="false" onAction="#btn_onAction_orderDetailManagement" prefHeight="45.0" prefWidth="512.0" style="-fx-background-color: brown; -fx-background-radius: 10px;" text="Order Detail Management">
+            <Button layoutX="38.0" layoutY="307.0" mnemonicParsing="false" onAction="#btn_onAction_orderDetailManagement" prefHeight="45.0" prefWidth="512.0" style="-fx-background-color: lightgreen; -fx-background-radius: 10px;" text="Order Detail Management">
                <font>
                   <Font size="19.0" />
                </font>

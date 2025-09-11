@@ -8,7 +8,7 @@ public class DBConnection {
     private static Connection connection;
     private static DBConnection instance;
     private DBConnection() throws SQLException {
-        connection = DriverManager.getConnection("jdbc:mysql:/localhost:3306/thogakade");
+        connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/thogakade","root","1234");
     }
     public static DBConnection getInstance() throws SQLException{
         if (connection==null){
