@@ -11,6 +11,7 @@ import javafx.scene.input.MouseEvent;
 import model.Customer;
 
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.ResourceBundle;
 
 
@@ -72,6 +73,8 @@ public class CustomerManagementFormController implements Initializable {
 
     private CustomerManagementController customerManagementController;
 
+    private Customer selectedCustomer;
+
     @FXML
     void btn_onAction_addDetails(ActionEvent event) {
 
@@ -94,7 +97,9 @@ public class CustomerManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_deleteDetails(ActionEvent event) {
-
+        customerManagementController.deleteSelectedCustomer(selectedCustomer.getID());
+        loadTable();
+        clearInsertedData();
     }
 
     @FXML
@@ -104,14 +109,22 @@ public class CustomerManagementFormController implements Initializable {
 
     @FXML
     void tbl_onClick_selectDetails(MouseEvent event) {
-
+        selectedCustomer = tblView.getSelectionModel().getSelectedItem();
+        txt_address.setText(selectedCustomer.getAddress());
+        txt_city.setText(selectedCustomer.getCity());
+        txt_name.setText(selectedCustomer.getName());
+        txt_province.setText(selectedCustomer.getProvince());
+        txt_salary.setText(selectedCustomer.getSalary().toString());
+        txt_postalCode.setText(selectedCustomer.getPostalCode());
+        date_dob.setValue(LocalDate.parse(selectedCustomer.getDOB().toString()));
+        cmb_title.setValue(selectedCustomer.getTitle());
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         customerManagementController = new CustomerManagementController();
         loadTable();
-        cmb_title.setItems(FXCollections.observableArrayList("Mr.","Mrs.","Miss."));
+        cmb_title.setItems(FXCollections.observableArrayList("Mr","Ms","Miss"));
     }
 
     private void loadTable() {

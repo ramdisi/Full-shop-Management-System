@@ -38,6 +38,12 @@ public class CustomerManagementController implements CustomerManagementService{
 
     @Override
     public void deleteSelectedCustomer(String cusID) {
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+            connection.prepareStatement("delete from customer where custID='"+cusID+"'").execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 
