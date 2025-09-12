@@ -4,6 +4,7 @@ import db.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.Order;
+import model.OrderedItem;
 
 import java.sql.*;
 
@@ -77,6 +78,26 @@ public class OrderManagementController implements OrderManagementService{
             ObservableList<String> returnList = FXCollections.observableArrayList();
             while (resultSet.next()){
                 returnList.add(resultSet.getString("custID"));
+            }
+            return returnList;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public ObservableList<OrderedItem> selectAllSelectedOrderItems(String orderID) {
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+            ResultSet resultSet = connection.prepareStatement("select * from orderDetail where orderID='" + orderID + "'").executeQuery();
+            ObservableList<OrderedItem> returnList = FXCollections.observableArrayList();
+            while (resultSet.next()){
+                returnList.add(new OrderedItem(
+                        null,
+                        resultSet.getString("itemCode"),
+                        resultSet.getInt("OrderQTY"),
+                        resultSet.getInt("Discount")
+                ));
             }
             return returnList;
         } catch (SQLException e) {

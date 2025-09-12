@@ -12,6 +12,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import model.Order;
+import model.OrderedItem;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -73,7 +74,7 @@ public class OrderManagementFormController implements Initializable {
     private TableView<Order> tbl_order;
 
     @FXML
-    private TableView<?> tbl_selectedOrderDetails;
+    private TableView<OrderedItem> tbl_selectedOrderDetails;
 
     @FXML
     private TextField txt_discount;
@@ -93,6 +94,11 @@ public class OrderManagementFormController implements Initializable {
         selectedOrder = tbl_order.getSelectionModel().getSelectedItem();
         cmb_customer.setValue(selectedOrder.getCustID());
         date_date.setValue(selectedOrder.getDate());
+        txt_selectedOrderID.setText(selectedOrder.getOrderID());
+        col_discount.setCellValueFactory(new PropertyValueFactory<>("discount"));
+        col_qty.setCellValueFactory(new PropertyValueFactory<>("Qty"));
+        col_itemCode.setCellValueFactory(new PropertyValueFactory<>("itemCode"));
+        tbl_selectedOrderDetails.setItems(orderManagementService.selectAllSelectedOrderItems(selectedOrder.getOrderID()));
     }
 
     @FXML
@@ -113,12 +119,12 @@ public class OrderManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_clearOrderDetails(ActionEvent event) {
-
+        clearOrderInputs();
     }
 
     @FXML
     void btn_onAction_clearOrderItemDetails(ActionEvent event) {
-
+        clearSelectedOrderItemInputs();
     }
 
     @FXML
