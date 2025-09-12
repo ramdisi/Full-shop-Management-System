@@ -1,4 +1,4 @@
-package controller.itemManagement;
+package controller.itemManagementController;
 
 import javafx.collections.ObservableList;
 import model.Item;

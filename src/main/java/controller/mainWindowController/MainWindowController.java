@@ -32,13 +32,13 @@ public class MainWindowController {
     }
 
     @FXML
-    void btn_onAction_orderDetailManagement(ActionEvent event) {
-
-    }
-
-    @FXML
     void btn_onAction_orderManagement(ActionEvent event) {
-
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/order-management-form.fxml"))));
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }

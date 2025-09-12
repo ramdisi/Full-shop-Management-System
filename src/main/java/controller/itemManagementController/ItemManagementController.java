@@ -1,9 +1,8 @@
-package controller.itemManagement;
+package controller.itemManagementController;
 
 import db.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.Customer;
 import model.Item;
 
 import java.sql.Connection;

@@ -1,4 +1,4 @@
-package controller.customerManagement;
+package controller.customerManagementController;
 
 import db.DBConnection;
 import javafx.collections.FXCollections;
