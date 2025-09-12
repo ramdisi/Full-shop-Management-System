@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="497.0" prefWidth="697.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.orderManagementController.OrderManagementFormController">
+   <children>
+      <AnchorPane prefHeight="696.0" prefWidth="698.0" style="-fx-background-color: pink;">
+         <children>
+            <Label alignment="CENTER" layoutX="138.0" layoutY="10.0" prefHeight="38.0" prefWidth="395.0" text="Order Mangement">
+               <font>
+                  <Font name="System Bold" size="22.0" />
+               </font>
+            </Label>
+            <TableView fx:id="tbl_order" layoutX="20.0" layoutY="48.0" onMouseClicked="#tbl_onClick_selectOrderDetails" prefHeight="200.0" prefWidth="655.0">
+              <columns>
+                <TableColumn fx:id="col_orderID" prefWidth="164.0" text="Order ID" />
+                <TableColumn fx:id="col_date" prefWidth="208.0" text="Date" />
+                  <TableColumn fx:id="col_customerID" prefWidth="282.0" text="Customer ID" />
+              </columns>
+            </TableView>
+            <Label layoutX="20.0" layoutY="269.0" prefHeight="28.0" prefWidth="59.0" text="Date">
+               <font>
+                  <Font name="System Bold" size="17.0" />
+               </font>
+            </Label>
+            <Label layoutX="308.0" layoutY="271.0" prefHeight="28.0" prefWidth="89.0" text="Customer ">
+               <font>
+                  <Font name="System Bold" size="17.0" />
+               </font>
+            </Label>
+            <DatePicker fx:id="date_date" layoutX="83.0" layoutY="271.0" prefHeight="28.0" prefWidth="208.0" />
+            <ComboBox fx:id="cmb_customer" layoutX="410.0" layoutY="273.0" prefHeight="28.0" prefWidth="265.0" />
+            <Button fx:id="btn_addOrder" layoutX="18.0" layoutY="318.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="98.0" style="-fx-background-color: lightgreen; -fx-background-radius: 10px;" text="Add">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="btn_updateOrder" layoutX="201.0" layoutY="318.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="98.0" style="-fx-background-color: lightblue; -fx-background-radius: 10px;" text="Update">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="btn_deleteOrder" layoutX="397.0" layoutY="318.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="98.0" style="-fx-background-color: red; -fx-background-radius: 10px;" text="Delete">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="btn_clearOrderDetails" layoutX="577.0" layoutY="318.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="98.0" style="-fx-background-color: brown; -fx-background-radius: 10px;" text="Clear" textFill="#e4d9d9">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+            <Line endX="596.0" layoutX="101.0" layoutY="358.0" startX="-100.0" />
+            <TableView fx:id="tbl_selectedOrderDetails" layoutX="20.0" layoutY="402.0" onMouseClicked="#tbl_onClick_selectSelectedOrderItemDetails" prefHeight="165.0" prefWidth="655.0">
+              <columns>
+                <TableColumn fx:id="col_itemCode" prefWidth="205.0" text="Item Code" />
+                <TableColumn fx:id="col_qty" prefWidth="212.0" text="Quantity" />
+                  <TableColumn fx:id="col_discount" prefWidth="237.0" text="Discount" />
+              </columns>
+            </TableView>
+            <Label layoutX="89.0" layoutY="367.0" prefHeight="28.0" prefWidth="196.0" text="Selected Order ID" textFill="#d71313">
+               <font>
+                  <Font name="System Bold" size="17.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txt_selectedOrderID" editable="false" layoutX="308.0" layoutY="367.0" prefHeight="25.0" prefWidth="221.0">
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </TextField>
+            <Label layoutX="22.0" layoutY="580.0" prefHeight="28.0" prefWidth="89.0" text="Item">
+               <font>
+                  <Font name="System Bold" size="17.0" />
+               </font>
+            </Label>
+            <Label layoutX="22.0" layoutY="618.0" prefHeight="27.0" prefWidth="89.0" text="Quantity">
+               <font>
+                  <Font name="System Bold" size="17.0" />
+               </font>
+            </Label>
+            <Label layoutX="336.0" layoutY="619.0" prefHeight="27.0" prefWidth="89.0" text="Discount">
+               <font>
+                  <Font name="System Bold" size="17.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="cmb_item" layoutX="122.0" layoutY="581.0" prefHeight="28.0" prefWidth="554.0" />
+            <TextField fx:id="txt_qty" layoutX="122.0" layoutY="618.0" prefHeight="28.0" prefWidth="196.0" />
+            <TextField fx:id="txt_discount" layoutX="436.0" layoutY="619.0" prefHeight="28.0" prefWidth="239.0" />
+            <Button fx:id="btn_addOrderItem" layoutX="18.0" layoutY="657.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="98.0" style="-fx-background-color: lightgreen; -fx-background-radius: 10px;" text="Add">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="btn_updateOrderItem" layoutX="194.0" layoutY="657.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="98.0" style="-fx-background-color: lightblue; -fx-background-radius: 10px;" text="Update">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="btn_deleteOrderItem" layoutX="384.0" layoutY="657.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="98.0" style="-fx-background-color: red; -fx-background-radius: 10px;" text="Delete">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="btn_clearOrderItemDetails" layoutX="577.0" layoutY="657.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="98.0" style="-fx-background-color: brown; -fx-background-radius: 10px;" text="Clear" textFill="#f5efef">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>
