@@ -10,6 +10,9 @@ public interface OrderManagementService {
     void updateSelectedOrder(Order order);
     void addOrder(Order order);
     ObservableList<String> selectAllCustomerIDs();
+    ObservableList<String> selectAllItemCodes();
     ObservableList<OrderedItem> selectAllSelectedOrderItems(String orderID);
     void deleteSelectedOrderedItem(OrderedItem orderedItem);
+    void updateSelectedOrderedItem(OrderedItem orderedItem);
+    void addSelectedOrderedItem(OrderedItem orderedItem);
 }

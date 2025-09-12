@@ -111,7 +111,7 @@ public class OrderManagementFormController implements Initializable {
     void tbl_onClick_selectSelectedOrderItemDetails(MouseEvent event) {
         selectedOrderedItem=tbl_selectedOrderDetails.getSelectionModel().getSelectedItem();
         cmb_item.setValue(selectedOrderedItem.getItemCode());
-        cmb_item.setEditable(false);
+        cmb_item.setDisable(true);
         txt_qty.setText(selectedOrderedItem.getQty().toString());
         txt_discount.setText(selectedOrderedItem.getDiscount().toString());
     }
@@ -124,7 +124,14 @@ public class OrderManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_addOrderItem(ActionEvent event) {
-
+        orderManagementService.addSelectedOrderedItem(new OrderedItem(
+                selectedOrder.getOrderID(),
+                cmb_item.getValue(),
+                Integer.parseInt(txt_qty.getText()),
+                Integer.parseInt(txt_discount.getText())
+        ));
+        clearSelectedOrderItemInputs();
+        loadOrderedItemTable();
     }
 
     @FXML
@@ -160,7 +167,14 @@ public class OrderManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_updateOrderItem(ActionEvent event) {
-
+        orderManagementService.updateSelectedOrderedItem(new OrderedItem(
+                selectedOrderedItem.getOrderID(),
+                selectedOrderedItem.getItemCode(),
+                Integer.parseInt(txt_qty.getText()),
+                Integer.parseInt(txt_discount.getText())
+        ));
+        clearSelectedOrderItemInputs();
+        loadOrderedItemTable();
     }
 
     @Override
@@ -168,6 +182,7 @@ public class OrderManagementFormController implements Initializable {
         orderManagementService=new OrderManagementController();
         loadOrderTable();
         cmb_customer.setItems(orderManagementService.selectAllCustomerIDs());
+        cmb_item.setItems(orderManagementService.selectAllItemCodes());
     }
 
     private void loadOrderTable() {
@@ -188,6 +203,6 @@ public class OrderManagementFormController implements Initializable {
         txt_discount.setText(null);
         txt_qty.setText(null);
         cmb_item.setValue(null);
-        cmb_item.setEditable(true);
+        cmb_item.setDisable(false);
     }
 }

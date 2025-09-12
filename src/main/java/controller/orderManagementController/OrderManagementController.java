@@ -86,6 +86,21 @@ public class OrderManagementController implements OrderManagementService{
     }
 
     @Override
+    public ObservableList<String> selectAllItemCodes() {
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+            ResultSet resultSet = connection.prepareStatement("select itemCode from item").executeQuery();
+            ObservableList<String> returnList = FXCollections.observableArrayList();
+            while (resultSet.next()){
+                returnList.add(resultSet.getString("itemCode"));
+            }
+            return returnList;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
     public ObservableList<OrderedItem> selectAllSelectedOrderItems(String orderID) {
         try {
             Connection connection = DBConnection.getInstance().getConnection();
@@ -110,6 +125,36 @@ public class OrderManagementController implements OrderManagementService{
         try {
             Connection connection = DBConnection.getInstance().getConnection();
             connection.prepareStatement("delete from orderDetail where OrderID='"+orderedItem.getOrderID()+"' and ItemCode='"+orderedItem.getItemCode()+"'").execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void updateSelectedOrderedItem(OrderedItem orderedItem) {
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement("update orderDetail set OrderQTY=?,Discount=? where OrderID=? and ItemCode=?");
+            preparedStatement.setInt(1,orderedItem.getQty());
+            preparedStatement.setInt(2,orderedItem.getDiscount());
+            preparedStatement.setString(3,orderedItem.getOrderID());
+            preparedStatement.setString(4,orderedItem.getItemCode());
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void addSelectedOrderedItem(OrderedItem orderedItem) {
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement("insert into orderDetail (OrderID,ItemCode,OrderQTY,discount) values (?,?,?,?)");
+            preparedStatement.setString(1,orderedItem.getOrderID());
+            preparedStatement.setString(2,orderedItem.getItemCode());
+            preparedStatement.setInt(3,orderedItem.getQty());
+            preparedStatement.setInt(4,orderedItem.getDiscount());
+            preparedStatement.execute();
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
