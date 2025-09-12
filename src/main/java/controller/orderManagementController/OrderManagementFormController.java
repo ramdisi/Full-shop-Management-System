@@ -89,12 +89,18 @@ public class OrderManagementFormController implements Initializable {
 
     private OrderManagementService orderManagementService;
 
+    private OrderedItem selectedOrderedItem;
+
     @FXML
     void tbl_onClick_selectOrderDetails(MouseEvent event) {
         selectedOrder = tbl_order.getSelectionModel().getSelectedItem();
         cmb_customer.setValue(selectedOrder.getCustID());
         date_date.setValue(selectedOrder.getDate());
         txt_selectedOrderID.setText(selectedOrder.getOrderID());
+        loadOrderedItemTable();
+    }
+
+    private void loadOrderedItemTable() {
         col_discount.setCellValueFactory(new PropertyValueFactory<>("discount"));
         col_qty.setCellValueFactory(new PropertyValueFactory<>("Qty"));
         col_itemCode.setCellValueFactory(new PropertyValueFactory<>("itemCode"));
@@ -103,7 +109,11 @@ public class OrderManagementFormController implements Initializable {
 
     @FXML
     void tbl_onClick_selectSelectedOrderItemDetails(MouseEvent event) {
-
+        selectedOrderedItem=tbl_selectedOrderDetails.getSelectionModel().getSelectedItem();
+        cmb_item.setValue(selectedOrderedItem.getItemCode());
+        cmb_item.setEditable(false);
+        txt_qty.setText(selectedOrderedItem.getQty().toString());
+        txt_discount.setText(selectedOrderedItem.getDiscount().toString());
     }
     @FXML
     void btn_onAction_addOrder(ActionEvent event) {
@@ -136,7 +146,9 @@ public class OrderManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_deleteOrderItem(ActionEvent event) {
-
+        orderManagementService.deleteSelectedOrderedItem(selectedOrderedItem);
+        clearSelectedOrderItemInputs();
+        loadOrderedItemTable();
     }
 
     @FXML
@@ -176,5 +188,6 @@ public class OrderManagementFormController implements Initializable {
         txt_discount.setText(null);
         txt_qty.setText(null);
         cmb_item.setValue(null);
+        cmb_item.setEditable(true);
     }
 }

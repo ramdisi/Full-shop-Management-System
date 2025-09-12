@@ -11,4 +11,5 @@ public interface OrderManagementService {
     void addOrder(Order order);
     ObservableList<String> selectAllCustomerIDs();
     ObservableList<OrderedItem> selectAllSelectedOrderItems(String orderID);
+    void deleteSelectedOrderedItem(OrderedItem orderedItem);
 }

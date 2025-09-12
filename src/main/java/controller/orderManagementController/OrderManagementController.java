@@ -93,13 +93,23 @@ public class OrderManagementController implements OrderManagementService{
             ObservableList<OrderedItem> returnList = FXCollections.observableArrayList();
             while (resultSet.next()){
                 returnList.add(new OrderedItem(
-                        null,
+                        resultSet.getString("OrderID"),
                         resultSet.getString("itemCode"),
                         resultSet.getInt("OrderQTY"),
                         resultSet.getInt("Discount")
                 ));
             }
             return returnList;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void deleteSelectedOrderedItem(OrderedItem orderedItem) {
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+            connection.prepareStatement("delete from orderDetail where OrderID='"+orderedItem.getOrderID()+"' and ItemCode='"+orderedItem.getItemCode()+"'").execute();
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
