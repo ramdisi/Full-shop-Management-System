@@ -55,12 +55,20 @@ public class ItemManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_add(ActionEvent event) {
-
+        itemManagementService.addItem(new Item(
+                null,
+                txt_description.getText(),
+                txt_packSize.getText(),
+                Integer.parseInt(txt_qtyOnHand.getText()),
+                Double.parseDouble(txt_unitPrice.getText())
+        ));
+        loadTable();
+        clearInputValues();
     }
 
     @FXML
     void btn_onAction_clear(ActionEvent event) {
-
+        clearInputValues();
     }
 
     @FXML
@@ -79,12 +87,24 @@ public class ItemManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_update(ActionEvent event) {
-
+        itemManagementService.updateSelectedItem(new Item(
+                selectedItem.getItemCode(),
+                txt_description.getText(),
+                txt_packSize.getText(),
+                Integer.parseInt(txt_qtyOnHand.getText()),
+                Double.parseDouble(txt_unitPrice.getText())
+        ));
+        loadTable();
+        clearInputValues();
     }
 
     @FXML
     void tbl_onClick_selectDetails(MouseEvent event) {
         selectedItem=tblView.getSelectionModel().getSelectedItem();
+        txt_unitPrice.setText(selectedItem.getUnitPrice().toString());
+        txt_packSize.setText(selectedItem.getPackSize());
+        txt_qtyOnHand.setText(selectedItem.getQtyOnHand().toString());
+        txt_description.setText(selectedItem.getDescription());
     }
 
     @Override
@@ -102,4 +122,3 @@ public class ItemManagementFormController implements Initializable {
         tblView.setItems(itemManagementService.selectAllItems());
     }
 }
-

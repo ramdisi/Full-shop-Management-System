@@ -72,8 +72,7 @@ public class CustomerManagementController implements CustomerManagementService{
             ResultSet tempResultSet = connection.prepareStatement("select custID from customer order by custID desc limit 1").executeQuery();
             tempResultSet.next();
             String lastID = tempResultSet.getString("custID");
-            String nextID ="C" + (Integer.parseInt(lastID.substring(1))+1);
-            PreparedStatement preparedStatement = connection.prepareStatement("insert into customer (custTitle,custName,DOB,salary,custAddress,city,province,postalCode,custID)values(?,?,?,?,?,?,?,?,?)");
+            String nextID =String.format("C%03d",(Integer.parseInt(lastID.substring(1))+1));            PreparedStatement preparedStatement = connection.prepareStatement("insert into customer (custTitle,custName,DOB,salary,custAddress,city,province,postalCode,custID)values(?,?,?,?,?,?,?,?,?)");
             preparedStatement.setString(1,customer.getTitle());
             preparedStatement.setString(2,customer.getName());
             preparedStatement.setDate(3, Date.valueOf(customer.getDOB()));
