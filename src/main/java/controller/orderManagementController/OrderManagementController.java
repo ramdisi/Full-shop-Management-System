@@ -5,9 +5,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.Order;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 
 public class OrderManagementController implements OrderManagementService{
     @Override
@@ -41,12 +39,34 @@ public class OrderManagementController implements OrderManagementService{
 
     @Override
     public void updateSelectedOrder(Order order) {
-
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement("update orders set OrderDate=?,custID=? where orderID=?");
+            preparedStatement.setDate(1,Date.valueOf(order.getDate()));
+            preparedStatement.setString(2,order.getCustID());
+            preparedStatement.setString(3,order.getOrderID());
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public void addOrder(Order order) {
-
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+            ResultSet resultSet = connection.prepareStatement("select orderID from orders order by orderID desc limit 1").executeQuery();
+            resultSet.next();
+            String lastOrderID = resultSet.getString("orderID");
+            String nextOrderID = String.format("D%03d",Integer.parseInt(lastOrderID.substring(1))+1);
+            PreparedStatement preparedStatement = connection.prepareStatement("insert into orders (OrderID,OrderDate,CustID) values (?,?,?)");
+            preparedStatement.setString(1,nextOrderID);
+            preparedStatement.setDate(2, Date.valueOf(order.getDate()));
+            preparedStatement.setString(3,order.getCustID());
+            preparedStatement.execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override

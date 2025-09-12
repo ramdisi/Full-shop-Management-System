@@ -101,7 +101,9 @@ public class OrderManagementFormController implements Initializable {
     }
     @FXML
     void btn_onAction_addOrder(ActionEvent event) {
-
+        orderManagementService.addOrder(new Order(null,cmb_customer.getValue(),date_date.getValue()));
+        clearOrderInputs();
+        loadOrderTable();
     }
 
     @FXML
@@ -133,7 +135,9 @@ public class OrderManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_updateOrder(ActionEvent event) {
-
+        orderManagementService.updateSelectedOrder(new Order(selectedOrder.getOrderID(),cmb_customer.getValue(),date_date.getValue()));
+        clearOrderInputs();
+        loadOrderTable();
     }
 
     @FXML
