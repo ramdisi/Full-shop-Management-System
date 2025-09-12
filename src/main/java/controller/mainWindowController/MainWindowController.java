@@ -23,7 +23,12 @@ public class MainWindowController {
 
     @FXML
     void btn_onAction_itemManagement(ActionEvent event) {
-
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/item-management-form.fxml"))));
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML

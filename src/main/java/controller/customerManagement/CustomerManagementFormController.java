@@ -1,7 +1,6 @@
 package controller.customerManagement;
 
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -11,8 +10,6 @@ import javafx.scene.input.MouseEvent;
 import model.Customer;
 
 import java.net.URL;
-import java.time.LocalDate;
-import java.util.Date;
 import java.util.ResourceBundle;
 
 
@@ -72,13 +69,13 @@ public class CustomerManagementFormController implements Initializable {
     @FXML
     private TextField txt_salary;
 
-    private CustomerManagementController customerManagementController;
+    private CustomerManagementService customerManagementService;
 
     private Customer selectedCustomer;
 
     @FXML
     void btn_onAction_addDetails(ActionEvent event) {
-        customerManagementController.addCustomer(new Customer(
+        customerManagementService.addCustomer(new Customer(
                 null,
                 cmb_title.getValue(),
                 txt_name.getText(),
@@ -110,14 +107,14 @@ public class CustomerManagementFormController implements Initializable {
 
     @FXML
     void btn_onAction_deleteDetails(ActionEvent event) {
-        customerManagementController.deleteSelectedCustomer(selectedCustomer.getID());
+        customerManagementService.deleteSelectedCustomer(selectedCustomer.getID());
         loadTable();
         clearInsertedData();
     }
 
     @FXML
     void btn_onAction_updateDetails(ActionEvent event) {
-        customerManagementController.updateSelectedCustomer(new Customer(
+        customerManagementService.updateSelectedCustomer(new Customer(
                 selectedCustomer.getID(),
                 cmb_title.getValue(),
                 txt_name.getText(),
@@ -147,7 +144,7 @@ public class CustomerManagementFormController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        customerManagementController = new CustomerManagementController();
+        customerManagementService = new CustomerManagementController();
         loadTable();
         cmb_title.setItems(FXCollections.observableArrayList("Mr","Ms","Miss"));
     }
@@ -162,6 +159,6 @@ public class CustomerManagementFormController implements Initializable {
         col_province.setCellValueFactory(new PropertyValueFactory<>("province"));
         col_salary.setCellValueFactory(new PropertyValueFactory<>("salary"));
         col_title.setCellValueFactory(new PropertyValueFactory<>("title"));
-        tblView.setItems(customerManagementController.selectAllCustomers());
+        tblView.setItems(customerManagementService.selectAllCustomers());
     }
 }
